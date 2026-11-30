@@ -166,6 +166,21 @@ nothing. `readlink` prints the skill's path under your Homebrew prefix; if it
 prints nothing, the link is not there. From then on every `brew upgrade` moves
 the skill with the binary.
 
+### `zigdep`
+
+Finds uses of names Zig has deprecated or removed in your code, and says what
+to use instead, read from the standard library of the Zig you build with.
+[kmoneil/zigdep](https://github.com/kmoneil/zigdep).
+
+```console
+$ brew install kmoneil/tap/zigdep
+$ zigdep --version
+```
+
+It installs one binary, the release's own for your platform. `zigdep skill`
+prints the guide an AI agent needs to use it, and `zigdep skill --install <dir>`
+writes it where the agent reads skills.
+
 ### `gcp-cli`
 
 An LLM-native Google Cloud CLI. [kmoneil/gcp-cli](https://github.com/kmoneil/gcp-cli).
@@ -176,9 +191,9 @@ $ brew install kmoneil/tap/gcp-cli
 
 ## How it stays current
 
-Each jr, hunk, zigvet, gnarl and yaml release tells this repository that it
-exists, with a `jr-released`, `hunk-released`, `zigvet-released`,
-`gnarl-released` or `yaml-released` dispatch, and that
+Each jr, hunk, zigvet, gnarl, yaml and zigdep release tells this repository
+that it exists, with a `jr-released`, `hunk-released`, `zigvet-released`,
+`gnarl-released`, `yaml-released` or `zigdep-released` dispatch, and that
 formula's `bump-*.yml` runs the jobs every formula shares, in
 `bump-formula.yml`:
 
