@@ -55,7 +55,7 @@ runs:
       shell: bash
       run: |
         case '${{ inputs.formula }}' in
-          jr|hunk|zigvet|gnarl|yaml) echo "verifying ${{ inputs.formula }}.rb" ;;
+          jr|hunk|zigvet|gnarl|yaml|zigdep) echo "verifying ${{ inputs.formula }}.rb" ;;
           *)
             echo "'${{ inputs.formula }}' is not a formula this action knows how to verify" >&2
             exit 1
@@ -145,6 +145,10 @@ runs:
             yaml --version
             yaml --help > /dev/null
             ;;
+          zigdep)
+            zigdep --version
+            zigdep --help > /dev/null
+            ;;
         esac
 
     - name: the binary is the version the caller asked for
@@ -163,6 +167,7 @@ runs:
           zigvet) got=$(zigvet --version | sed -n 's/^zigvet //p') ;;
           gnarl) got=$(gnarl --version | sed -n 's/^gnarl //p') ;;
           yaml) got=$(yaml --version | sed -n 's/^yaml //p') ;;
+          zigdep) got=$(zigdep --version | sed -n 's/^zigdep //p') ;;
         esac
         printf 'expected %s, installed %s\n' "$want" "$got"
         [ "$want" = "$got" ] || {
