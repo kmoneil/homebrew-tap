@@ -18,29 +18,29 @@ class Hunk < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/hunk/releases/download/v0.3.57/hunk-darwin-arm64"
-      sha256 "9a36e9c25b7483fd9426ff34a78a1255a2be92e3536965bc1135e0481c07404d"
+      url "https://github.com/kmoneil/hunk/releases/download/v0.3.58/hunk-darwin-arm64"
+      sha256 "99e14f965683b71f51bc641820934ec8cfb39e7aae59b35652bddb8a602f11d9"
     else
-      url "https://github.com/kmoneil/hunk/releases/download/v0.3.57/hunk-darwin-amd64"
-      sha256 "6695084dba224bf170981bb82b7492498958aeb4be8a113afee000325c42f425"
+      url "https://github.com/kmoneil/hunk/releases/download/v0.3.58/hunk-darwin-amd64"
+      sha256 "33a02fe76cdd82b7c3b4e028a41656bcf150068af69a81a54be999cea604f3b0"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/hunk/releases/download/v0.3.57/hunk-linux-arm64"
-      sha256 "75f1bee9d9ac74a4eb7b8de7f8d3d5b8c004272e3d5f8192d526a8367589f817"
+      url "https://github.com/kmoneil/hunk/releases/download/v0.3.58/hunk-linux-arm64"
+      sha256 "e252a82aacc53fe2242d57c2484a40fa19fbb1c4a3c11db92675539c3a2c38ca"
     else
-      url "https://github.com/kmoneil/hunk/releases/download/v0.3.57/hunk-linux-amd64"
-      sha256 "d14e7397036cc3d23e7cea71ba829f478845ce1a7c379c0aaf9e1ed96bc6f9f8"
+      url "https://github.com/kmoneil/hunk/releases/download/v0.3.58/hunk-linux-amd64"
+      sha256 "08efd52726525621eb397d4c67e8437957e17787e14145804205a99865be0963"
     end
   end
 
   # The agent skill, from the same release as the binary, so the skill a user
   # has always describes the binary they have.
   resource "skill" do
-    url "https://github.com/kmoneil/hunk/releases/download/v0.3.57/hunk-skill.tar.gz"
-    sha256 "5648e1b6fade2d635dc1873b47f67d2b7b63733aa19ed8ff7c3ef52e7002b427"
+    url "https://github.com/kmoneil/hunk/releases/download/v0.3.58/hunk-skill.tar.gz"
+    sha256 "ecb59aa2583ece2419ddecc0e910426a84e95bc55fae2d3d5c753472085f881a"
   end
 
   def install
