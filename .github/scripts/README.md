@@ -119,6 +119,25 @@ release's `SHA256SUMS`, the same refusal to move the formula back, and
 `test_bump_zigdep.py` serves each file different bytes in the same way. The
 workflow that calls it is `.github/workflows/bump-zigdep.yml`.
 
+## `bump-chartshot.py`
+
+Points `chartshot.rb` at a `kmoneil/chartshot-cli` release: an archive for each
+of four platforms, four URLs and four `sha256` lines, and nothing else in the
+file.
+
+```console
+$ python3 .github/scripts/bump-chartshot.py --tag v0.1.0
+$ python3 .github/scripts/bump-chartshot.py --tag v0.1.0 --check   # say, write nothing
+```
+
+It is `bump-zigdep.py` for archives whose names carry the version
+(`chartshot_0.1.0_darwin_arm64.tar.gz`), as jr's do, checked against the
+release's `checksums.txt`: each URL's platform is read from the name it has,
+the name it gets is written from the new version, and a name whose version is
+not its URL's tag is refused. The same refusal to move the formula back, and
+`test_bump_chartshot.py` serves each file different bytes in the same way. The
+workflow that calls it is `.github/workflows/bump-chartshot.yml`.
+
 ## `verify-provenance.py`
 
 Checks that every file a formula names was built by the release workflow it
@@ -137,7 +156,7 @@ $ python3 .github/scripts/verify-provenance.py --formula jr.rb --repo kmoneil/jr
 
 It runs when a formula's bump workflow names `attested-by`, which every one
 does: `bump-jr.yml`, `bump-hunk.yml` (hunk's releases attest their files from
-v0.3.8 on), `bump-zigvet.yml`, `bump-gnarl.yml`, `bump-yaml.yml` and `bump-zigdep.yml`. A formula naming no release file, or naming a
+v0.3.8 on), `bump-zigvet.yml`, `bump-gnarl.yml`, `bump-yaml.yml`, `bump-zigdep.yml` and `bump-chartshot.yml`. A formula naming no release file, or naming a
 file the bump did not
 download, is refused rather than passed. `test_verify_provenance.py` holds what
 it asks gh and what it refuses. gh's own answers were checked against a real jr

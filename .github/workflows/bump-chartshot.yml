@@ -1,0 +1,38 @@
+name: bump chartshot
+
+# Point chartshot.rb at a chartshot release: four archives, and the digest of
+# each.
+#
+# The release workflow in kmoneil/chartshot-cli sends `chartshot-released`
+# here once the archives and checksums.txt are published. The jobs that
+# rewrite, verify and land the formula are in bump-formula.yml, shared by
+# every formula this tap keeps current; this says when to run them, and for
+# which.
+
+on:
+  repository_dispatch:
+    types: [chartshot-released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: the chartshot release to point at, such as v0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+# As in bump-jr.yml: two releases in quick succession queue rather than race,
+# and the group is chartshot's alone.
+concurrency:
+  group: bump-chartshot
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    uses: ./.github/workflows/bump-formula.yml
+    with:
+      formula: chartshot
+      repo: kmoneil/chartshot-cli
+      # chartshot's release attests every archive it publishes, from v0.1.0, its first.
+      attested-by: kmoneil/chartshot-cli/.github/workflows/release.yml
+      tag: ${{ github.event.inputs.tag || github.event.client_payload.tag }}
