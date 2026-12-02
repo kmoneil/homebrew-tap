@@ -55,7 +55,7 @@ runs:
       shell: bash
       run: |
         case '${{ inputs.formula }}' in
-          jr|hunk|zigvet|gnarl|yaml|zigdep) echo "verifying ${{ inputs.formula }}.rb" ;;
+          jr|hunk|zigvet|gnarl|yaml|zigdep|chartshot) echo "verifying ${{ inputs.formula }}.rb" ;;
           *)
             echo "'${{ inputs.formula }}' is not a formula this action knows how to verify" >&2
             exit 1
@@ -149,6 +149,10 @@ runs:
             zigdep --version
             zigdep --help > /dev/null
             ;;
+          chartshot)
+            chartshot --version
+            chartshot --help > /dev/null
+            ;;
         esac
 
     - name: the binary is the version the caller asked for
@@ -168,6 +172,8 @@ runs:
           gnarl) got=$(gnarl --version | sed -n 's/^gnarl //p') ;;
           yaml) got=$(yaml --version | sed -n 's/^yaml //p') ;;
           zigdep) got=$(zigdep --version | sed -n 's/^zigdep //p') ;;
+          # "chartshot 0.1.0 (bd1a7df)": the version, without the commit.
+          chartshot) got=$(chartshot --version | sed -n 's/^chartshot \([^ ]*\).*/\1/p') ;;
         esac
         printf 'expected %s, installed %s\n' "$want" "$got"
         [ "$want" = "$got" ] || {

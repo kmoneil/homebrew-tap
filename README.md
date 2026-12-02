@@ -181,6 +181,38 @@ It installs one binary, the release's own for your platform. `zigdep skill`
 prints the guide an AI agent needs to use it, and `zigdep skill --install <dir>`
 writes it where the agent reads skills.
 
+### `chartshot`
+
+Draws a chart described in JSON as a PNG or SVG file, or as a link that draws
+it wherever it is opened, through [charts.littleguy.dev](https://charts.littleguy.dev).
+[kmoneil/chartshot-cli](https://github.com/kmoneil/chartshot-cli).
+
+```console
+$ brew install kmoneil/tap/chartshot
+$ chartshot examples bar > option.json
+$ chartshot render option.json -o chart.png
+```
+
+It installs the release's binary for your platform and its agent skill: a
+`SKILL.md` written at install by the binary itself, with `chartshot skill
+--install`, that has the agent run `chartshot skill` for the guide to the
+chartshot it has. Homebrew does not write into your home directory, so link it
+once, into the cross-agent folder and into Claude Code's:
+
+```console
+$ mkdir -p ~/.agents/skills ~/.claude/skills
+$ rm -rf ~/.agents/skills/chartshot ~/.claude/skills/chartshot
+$ ln -s "$(brew --prefix)/opt/chartshot/share/chartshot/skill" ~/.agents/skills/chartshot
+$ ln -s "$(brew --prefix)/opt/chartshot/share/chartshot/skill" ~/.claude/skills/chartshot
+$ readlink ~/.claude/skills/chartshot
+/opt/homebrew/opt/chartshot/share/chartshot/skill
+```
+
+As with jr's, the `rm` clears what an earlier install left there, and from then
+on every `brew upgrade` moves the skill with the binary. On Windows, chartshot
+is in [kmoneil/scoop-bucket](https://github.com/kmoneil/scoop-bucket):
+`scoop install kmoneil/chartshot`.
+
 ### `gcp-cli`
 
 An LLM-native Google Cloud CLI. [kmoneil/gcp-cli](https://github.com/kmoneil/gcp-cli).
@@ -191,9 +223,10 @@ $ brew install kmoneil/tap/gcp-cli
 
 ## How it stays current
 
-Each jr, hunk, zigvet, gnarl, yaml and zigdep release tells this repository
-that it exists, with a `jr-released`, `hunk-released`, `zigvet-released`,
-`gnarl-released`, `yaml-released` or `zigdep-released` dispatch, and that
+Each jr, hunk, zigvet, gnarl, yaml, zigdep and chartshot release tells this
+repository that it exists, with a `jr-released`, `hunk-released`,
+`zigvet-released`, `gnarl-released`, `yaml-released`, `zigdep-released` or
+`chartshot-released` dispatch, and that
 formula's `bump-*.yml` runs the jobs every formula shares, in
 `bump-formula.yml`:
 
