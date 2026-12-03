@@ -13,21 +13,21 @@ class Chartshot < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.2/chartshot_0.2.2_darwin_arm64.tar.gz"
-      sha256 "39b4075d3118cfbf8bf5f54ddebaf0bbfa4e06a288f7754d49af6ac4408c3013"
+      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.3/chartshot_0.2.3_darwin_arm64.tar.gz"
+      sha256 "924bba44b18dcd4aa1d1084597195a5f11c1918c9c1f11e1922dc7f496319947"
     else
-      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.2/chartshot_0.2.2_darwin_amd64.tar.gz"
-      sha256 "483ea02663b85e4e340111037b54d61e09e01e41fe24ebed1c8dd898bfbef5ce"
+      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.3/chartshot_0.2.3_darwin_amd64.tar.gz"
+      sha256 "d5d9bd3d805f76577b84b6bfcf71361ce6c922f17ea950f76f1532ba617d0b2d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.2/chartshot_0.2.2_linux_arm64.tar.gz"
-      sha256 "bdb06d648c2203356c7afd4505c6d3fd8947869737242d5b83e3c60cee4935bd"
+      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.3/chartshot_0.2.3_linux_arm64.tar.gz"
+      sha256 "b8be4629e813021b66edd54fd83d1f8c4614aef3a42fa253bdcf66f4062c1739"
     else
-      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.2/chartshot_0.2.2_linux_amd64.tar.gz"
-      sha256 "a03f92db2eec98d47efd7150a0250eefd854b9a2e219ba4b252214c2e33f90e7"
+      url "https://github.com/kmoneil/chartshot-cli/releases/download/v0.2.3/chartshot_0.2.3_linux_amd64.tar.gz"
+      sha256 "4775e3d07a8f568edd14c6fc0c055ad7e476a0839f44fe909db90c127a9c760d"
     end
   end
 
