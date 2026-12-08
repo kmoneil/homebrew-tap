@@ -1,0 +1,38 @@
+name: bump platen
+
+# Point platen.rb at a platen release: four archives, and the digest of
+# each.
+#
+# The release workflow in kmoneil/platen-cli sends `platen-released`
+# here once the archives and checksums.txt are published. The jobs that
+# rewrite, verify and land the formula are in bump-formula.yml, shared by
+# every formula this tap keeps current; this says when to run them, and for
+# which.
+
+on:
+  repository_dispatch:
+    types: [platen-released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: the platen release to point at, such as v0.1.0
+        required: true
+
+permissions:
+  contents: write
+
+# As in bump-jr.yml: two releases in quick succession queue rather than race,
+# and the group is platen's alone.
+concurrency:
+  group: bump-platen
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    uses: ./.github/workflows/bump-formula.yml
+    with:
+      formula: platen
+      repo: kmoneil/platen-cli
+      # platen's release attests every archive it publishes, from v0.1.0, its first.
+      attested-by: kmoneil/platen-cli/.github/workflows/release.yml
+      tag: ${{ github.event.inputs.tag || github.event.client_payload.tag }}

@@ -213,6 +213,39 @@ on every `brew upgrade` moves the skill with the binary. On Windows, chartshot
 is in [kmoneil/scoop-bucket](https://github.com/kmoneil/scoop-bucket):
 `scoop install kmoneil/chartshot`.
 
+### `platen`
+
+Makes a PDF from HTML and CSS, or from a Liquid template and the JSON data
+that fills it, through [pdf.littleguy.dev](https://pdf.littleguy.dev).
+[kmoneil/platen-cli](https://github.com/kmoneil/platen-cli).
+
+```console
+$ brew install kmoneil/tap/platen
+$ platen examples invoice -d invoice
+$ platen validate invoice
+$ platen render invoice
+```
+
+It installs the release's binary for your platform and its agent skill: a
+`SKILL.md` written at install by the binary itself, with `platen skill
+--install`, that has the agent run `platen skill` for the guide to the platen
+it has. Homebrew does not write into your home directory, so link it once,
+into the cross-agent folder and into Claude Code's:
+
+```console
+$ mkdir -p ~/.agents/skills ~/.claude/skills
+$ rm -rf ~/.agents/skills/platen ~/.claude/skills/platen
+$ ln -s "$(brew --prefix)/opt/platen/share/platen/skill" ~/.agents/skills/platen
+$ ln -s "$(brew --prefix)/opt/platen/share/platen/skill" ~/.claude/skills/platen
+$ readlink ~/.claude/skills/platen
+/opt/homebrew/opt/platen/share/platen/skill
+```
+
+As with chartshot's, the `rm` clears what an earlier install left there, and
+from then on every `brew upgrade` moves the skill with the binary. On
+Windows, platen is in [kmoneil/scoop-bucket](https://github.com/kmoneil/scoop-bucket):
+`scoop install kmoneil/platen`.
+
 ### `gcp-cli`
 
 An LLM-native Google Cloud CLI. [kmoneil/gcp-cli](https://github.com/kmoneil/gcp-cli).
@@ -223,10 +256,10 @@ $ brew install kmoneil/tap/gcp-cli
 
 ## How it stays current
 
-Each jr, hunk, zigvet, gnarl, yaml, zigdep and chartshot release tells this
-repository that it exists, with a `jr-released`, `hunk-released`,
-`zigvet-released`, `gnarl-released`, `yaml-released`, `zigdep-released` or
-`chartshot-released` dispatch, and that
+Each jr, hunk, zigvet, gnarl, yaml, zigdep, chartshot and platen release tells
+this repository that it exists, with a `jr-released`, `hunk-released`,
+`zigvet-released`, `gnarl-released`, `yaml-released`, `zigdep-released`,
+`chartshot-released` or `platen-released` dispatch, and that
 formula's `bump-*.yml` runs the jobs every formula shares, in
 `bump-formula.yml`:
 

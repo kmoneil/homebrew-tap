@@ -138,6 +138,21 @@ not its URL's tag is refused. The same refusal to move the formula back, and
 `test_bump_chartshot.py` serves each file different bytes in the same way. The
 workflow that calls it is `.github/workflows/bump-chartshot.yml`.
 
+## `bump-platen.py`
+
+Points `platen.rb` at a `kmoneil/platen-cli` release: four URLs and four
+`sha256` lines, and nothing else in the file.
+
+```console
+$ python3 .github/scripts/bump-platen.py --tag v0.1.0
+$ python3 .github/scripts/bump-platen.py --tag v0.1.0 --check   # say, write nothing
+```
+
+It is `bump-chartshot.py` for platen's archives, which are named the same way
+(`platen_0.1.0_darwin_arm64.tar.gz`), with the same checks and refusals, and
+`test_bump_platen.py` is `test_bump_chartshot.py` for those names. The
+workflow that calls it is `.github/workflows/bump-platen.yml`.
+
 ## `verify-provenance.py`
 
 Checks that every file a formula names was built by the release workflow it
@@ -156,7 +171,7 @@ $ python3 .github/scripts/verify-provenance.py --formula jr.rb --repo kmoneil/jr
 
 It runs when a formula's bump workflow names `attested-by`, which every one
 does: `bump-jr.yml`, `bump-hunk.yml` (hunk's releases attest their files from
-v0.3.8 on), `bump-zigvet.yml`, `bump-gnarl.yml`, `bump-yaml.yml`, `bump-zigdep.yml` and `bump-chartshot.yml`. A formula naming no release file, or naming a
+v0.3.8 on), `bump-zigvet.yml`, `bump-gnarl.yml`, `bump-yaml.yml`, `bump-zigdep.yml`, `bump-chartshot.yml` and `bump-platen.yml`. A formula naming no release file, or naming a
 file the bump did not
 download, is refused rather than passed. `test_verify_provenance.py` holds what
 it asks gh and what it refuses. gh's own answers were checked against a real jr
