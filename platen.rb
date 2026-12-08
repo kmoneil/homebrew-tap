@@ -76,7 +76,8 @@ class Platen < Formula
     # read, with nothing sent.
     ENV["PLATEN_URL"] = "http://127.0.0.1:9"
     assert_match '"html"', shell_output("#{bin}/platen examples invoice 2>/dev/null")
-    assert_match "missing.json: no such file or directory", shell_output("#{bin}/platen validate missing.json 2>&1", 2)
+    refused = shell_output("#{bin}/platen validate missing.json 2>&1", 2)
+    assert_match "missing.json: no such file or directory", refused
 
     # The skill: `skill --install` writes it, it is named platen, and the
     # one this formula installed is the one this binary writes.
