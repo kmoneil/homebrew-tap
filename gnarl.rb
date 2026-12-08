@@ -14,21 +14,21 @@ class Gnarl < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/gnarl/releases/download/v0.11.0/gnarl-darwin-arm64"
-      sha256 "39faa84c990044dcc9cfc5470d844fe29692ffd13ddc7cb9cec084d4a44c04c8"
+      url "https://github.com/kmoneil/gnarl/releases/download/v0.12.0/gnarl-darwin-arm64"
+      sha256 "f5db481f914b05e20df5c7110a2a2efead2a8fe8e2e5fe56ffa596c9e338bd0c"
     else
-      url "https://github.com/kmoneil/gnarl/releases/download/v0.11.0/gnarl-darwin-amd64"
-      sha256 "5502a24e232deb248f58d8fce7f17a99cd1be5a5db32c7c047827a662404d361"
+      url "https://github.com/kmoneil/gnarl/releases/download/v0.12.0/gnarl-darwin-amd64"
+      sha256 "9d285382cb2cd2ddec532aaeed63fcf0d538b96bd08b1c57bd7dd93c393feeb2"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/gnarl/releases/download/v0.11.0/gnarl-linux-arm64"
-      sha256 "d56220f122a0295cf353867a315fe1caa13ee23d879b3eba3dbb64865893a4c9"
+      url "https://github.com/kmoneil/gnarl/releases/download/v0.12.0/gnarl-linux-arm64"
+      sha256 "a670c385923c0566b6662ccf7f66354715b8ec8c8b832f46fe5201a56d2e044a"
     else
-      url "https://github.com/kmoneil/gnarl/releases/download/v0.11.0/gnarl-linux-amd64"
-      sha256 "2975e04aa76b3a9c9b3211624005ccc5bf8127b6567e07e9a096c26990db0ae6"
+      url "https://github.com/kmoneil/gnarl/releases/download/v0.12.0/gnarl-linux-amd64"
+      sha256 "260359584b1766d368114514496c98b3bc04f776fc826dee8fac7ea4a2c4e5ee"
     end
   end
 
