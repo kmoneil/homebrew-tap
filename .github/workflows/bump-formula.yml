@@ -14,7 +14,8 @@ name: bump a formula
 # kmoneil/platen-cli. They lived in
 # bump-jr.yml until a second formula needed them, and moved here so that the
 # fixes they carry exist once rather than once per formula. Nothing reaches
-# main that has not been installed and run first.
+# main that has not been installed and run first. rerun.yml names each of
+# those workflows, so a new one is added to its list too.
 #
 # **The rewrite is committed and pushed to a branch before anything verifies
 # it**, which is the whole shape of this workflow and was learned the hard way.

@@ -275,6 +275,11 @@ formula's `bump-*.yml` runs the jobs every formula shares, in
 A failed bump keeps its branch as the evidence, and `main` keeps the previous
 release. `brew.yml` audits, installs and tests every formula on every change.
 
+Both lean on macOS runners, and GitHub sometimes has none to give: a job
+waits about 15 minutes, then ends cancelled with no step run. `rerun.yml`
+re-runs the failed jobs of a brew or bump run whose every failure is that,
+up to four times, and leaves any other failure alone.
+
 ## A note on layout
 
 The formulae sit at the repository root rather than in a `Formula/` directory.
