@@ -13,21 +13,21 @@ class Platen < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.0/platen_0.1.0_darwin_arm64.tar.gz"
-      sha256 "c0ecfcbb1a9831f24258004dc6742f3170c1af6997a831dac2a197cc3382b570"
+      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.1/platen_0.1.1_darwin_arm64.tar.gz"
+      sha256 "4edd7d5e96cde9c067220b8d1c6a5c13e5fccfed8d8eaa0b0e854c5bb5af86a5"
     else
-      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.0/platen_0.1.0_darwin_amd64.tar.gz"
-      sha256 "f3844674213a2de52addc440799070b2db73bda29f1b489faeb00df153a623da"
+      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.1/platen_0.1.1_darwin_amd64.tar.gz"
+      sha256 "49ecdd4714a56dd1d134f2fdeec30129f8f2ff9d90e023df3aadc514c6bbe842"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.0/platen_0.1.0_linux_arm64.tar.gz"
-      sha256 "5b6d076a553706d9d99cd996e20ff8e866fad2ce173e77c9f5bdf5385ea2d9ab"
+      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.1/platen_0.1.1_linux_arm64.tar.gz"
+      sha256 "1ad37f666063f6e37ea0e2e862d02b255e73f80c4b9bf807d9b9898380b30467"
     else
-      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.0/platen_0.1.0_linux_amd64.tar.gz"
-      sha256 "ad3beff1bdc41bcd545c9c10148baf4c49911c23c09199736982799325702b44"
+      url "https://github.com/kmoneil/platen-cli/releases/download/v0.1.1/platen_0.1.1_linux_amd64.tar.gz"
+      sha256 "877aa58ebce4c1383ca3705d9a743333ffa453fdd823b1632aa080b25240b4e8"
     end
   end
 
