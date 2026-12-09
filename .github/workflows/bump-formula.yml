@@ -9,8 +9,9 @@ name: bump a formula
 # `zigvet-released` from kmoneil/zigvet, bump-gnarl.yml on
 # `gnarl-released` from kmoneil/gnarl, bump-yaml.yml on `yaml-released`
 # from kmoneil/yaml.zig, bump-zigdep.yml on `zigdep-released` from
-# kmoneil/zigdep, and bump-chartshot.yml on `chartshot-released` from
-# kmoneil/chartshot-cli. They lived in
+# kmoneil/zigdep, bump-chartshot.yml on `chartshot-released` from
+# kmoneil/chartshot-cli, and bump-platen.yml on `platen-released` from
+# kmoneil/platen-cli. They lived in
 # bump-jr.yml until a second formula needed them, and moved here so that the
 # fixes they carry exist once rather than once per formula. Nothing reaches
 # main that has not been installed and run first.
