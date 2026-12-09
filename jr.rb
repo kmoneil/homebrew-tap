@@ -22,21 +22,21 @@ class Jr < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/jr/releases/download/v0.24.2/jr-full_0.24.2_darwin_arm64.tar.gz"
-      sha256 "8f00880ba9288f7cceda436111fd9e799fdb68987aabf64793bb8131c0b5cfcd"
+      url "https://github.com/kmoneil/jr/releases/download/v0.25.0/jr-full_0.25.0_darwin_arm64.tar.gz"
+      sha256 "f707dbdff2b762d4827085e7aee27a8bf105a3af81dd917e49b9495207757414"
     else
-      url "https://github.com/kmoneil/jr/releases/download/v0.24.2/jr-full_0.24.2_darwin_amd64.tar.gz"
-      sha256 "bde258d41d441f5d4553ca2c834fdd4cd588048652da5f6fa1774d516951ee5b"
+      url "https://github.com/kmoneil/jr/releases/download/v0.25.0/jr-full_0.25.0_darwin_amd64.tar.gz"
+      sha256 "5862ac1d0ca7614efbcd2e6fa2658d81ee3305e4e694c05c6abe6e31e9a792c3"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/jr/releases/download/v0.24.2/jr-full_0.24.2_linux_arm64.tar.gz"
-      sha256 "2df3d28cc19750470915c84661798f18479b6cb09aedd6ee0f67266f1fb8bb68"
+      url "https://github.com/kmoneil/jr/releases/download/v0.25.0/jr-full_0.25.0_linux_arm64.tar.gz"
+      sha256 "73384d2e96bd50f23e35fdec12de4eba33a7b5c8eb6191fb4cc013540a7789b3"
     else
-      url "https://github.com/kmoneil/jr/releases/download/v0.24.2/jr-full_0.24.2_linux_amd64.tar.gz"
-      sha256 "5b1205889ff46980412142b5331936c969f8f1eefb21101e9066330a0e22b9cf"
+      url "https://github.com/kmoneil/jr/releases/download/v0.25.0/jr-full_0.25.0_linux_amd64.tar.gz"
+      sha256 "ebae95867513c1bd14a5e499c1505d65efe08855de9e288c2c1a24feaf1255df"
     end
   end
 
