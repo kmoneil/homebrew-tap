@@ -14,21 +14,21 @@ class Zigdep < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.0/zigdep-darwin-arm64"
-      sha256 "e05b6151ee9437ff06ae2762b68ee6d20fd9fae9171611ba8bf347be4e29e6a6"
+      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.1/zigdep-darwin-arm64"
+      sha256 "1d88ffe044338f47d331c67a56850451eb16e567a6c66201d17adcb8de701ef1"
     else
-      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.0/zigdep-darwin-amd64"
-      sha256 "d8c707cbc672e993b116dcb535535acb87941950b1bea5d0feaed4c82dfaa88b"
+      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.1/zigdep-darwin-amd64"
+      sha256 "0abd7051df493cf3a1b7d898633540aae3b8f3d7ffb3fa5af1779e2570e8ca06"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.0/zigdep-linux-arm64"
-      sha256 "93dc13e1f090667a8ee081214655666147cebacb44c25df82f5af3d7914c777f"
+      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.1/zigdep-linux-arm64"
+      sha256 "926e7642b10721a36abd69f441875e405a19460f6a721bb3499a87839f92bc03"
     else
-      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.0/zigdep-linux-amd64"
-      sha256 "97f6db0706850085423dba5608e3ed3600e96343dfb12e3acfaf4067b5168943"
+      url "https://github.com/kmoneil/zigdep/releases/download/v0.3.1/zigdep-linux-amd64"
+      sha256 "73b0b2b81e81c3232d6a0db724078daaaa1b189e14d6d8378a4a7cde04782f3e"
     end
   end
 
