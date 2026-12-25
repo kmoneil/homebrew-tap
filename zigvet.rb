@@ -14,21 +14,21 @@ class Zigvet < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/zigvet/releases/download/v0.72.0/zigvet-darwin-arm64"
-      sha256 "5c329968638224d5737ee7d086937a772544bc4a7a5525984331789f0b0e8482"
+      url "https://github.com/kmoneil/zigvet/releases/download/v0.73.0/zigvet-darwin-arm64"
+      sha256 "e7434f56f3386620f6049c27afd16cf93937eba17902a16e8ec147943fc3738f"
     else
-      url "https://github.com/kmoneil/zigvet/releases/download/v0.72.0/zigvet-darwin-amd64"
-      sha256 "b68eb9f2f3c49f4f843b8d46d782d5efcd4076a9237c10bbd03b3f852c703f56"
+      url "https://github.com/kmoneil/zigvet/releases/download/v0.73.0/zigvet-darwin-amd64"
+      sha256 "77927fe8f3b9d7af7c762135dcf478b6138ede9dabfc042ce2ac6f8281060ccb"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/kmoneil/zigvet/releases/download/v0.72.0/zigvet-linux-arm64"
-      sha256 "08df6fe293bd62e34385d5c9b46d9e13dc45c58e09f109a173b2dd294adcab56"
+      url "https://github.com/kmoneil/zigvet/releases/download/v0.73.0/zigvet-linux-arm64"
+      sha256 "f475591d8654a540d055581cb932c3f2a116e1bf1678d65daf4e7643898a0d00"
     else
-      url "https://github.com/kmoneil/zigvet/releases/download/v0.72.0/zigvet-linux-amd64"
-      sha256 "dffa703093720b57f3044dea667c2d8f67591c51cb998fb6d639cba7d6ce480b"
+      url "https://github.com/kmoneil/zigvet/releases/download/v0.73.0/zigvet-linux-amd64"
+      sha256 "f4e98dca307fb2fdc4d68e53b7030efd8f2d3de7be36ce248b1d0bbb2e14a667"
     end
   end
 
